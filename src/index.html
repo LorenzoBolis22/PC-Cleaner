@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Cleaner Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Tabler Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css" />
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── Titlebar ─────────────────────────────────────────────────── -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-drag">
+      <div class="titlebar-logo">
+        <i class="ti ti-sparkles"></i>
+      </div>
+      <span class="titlebar-title">PC Cleaner Pro</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="win-btn minimize" id="btnMin" title="Minimizza"><i class="ti ti-minus"></i></button>
+      <button class="win-btn maximize" id="btnMax" title="Massimizza"><i class="ti ti-square"></i></button>
+      <button class="win-btn close"    id="btnClose" title="Chiudi"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+
+  <!-- ── Layout principale ────────────────────────────────────────── -->
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <i class="ti ti-home"></i><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="cleaner">
+          <i class="ti ti-trash"></i><span>Pulizia</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <i class="ti ti-history"></i><span>Cronologia</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <i class="ti ti-settings"></i><span>Impostazioni</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="version-tag">v1.0.0</div>
+      </div>
+    </aside>
+
+    <!-- Contenuto principale -->
+    <main class="main-content">
+
+      <!-- ═══════════ TAB: DASHBOARD ═══════════ -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p class="subtitle">Benvenuto in PC Cleaner Pro</p>
+        </div>
+
+        <!-- Disco -->
+        <div class="disk-card" id="diskCard">
+          <div class="disk-icon"><i class="ti ti-device-desktop"></i></div>
+          <div class="disk-info">
+            <div class="disk-label">Disco C: — <span id="diskLabel">Caricamento...</span></div>
+            <div class="disk-bar-wrap">
+              <div class="disk-bar-bg">
+                <div class="disk-bar-fill" id="diskBar" style="width:0%"></div>
+              </div>
+              <span class="disk-pct" id="diskPct">—</span>
+            </div>
+          </div>
+          <button class="btn-refresh" id="btnRefreshDisk" title="Aggiorna"><i class="ti ti-refresh"></i></button>
+        </div>
+
+        <!-- Stats cards -->
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#1e3a5f;"><i class="ti ti-files" style="color:#60b4f8;"></i></div>
+            <div class="stat-body">
+              <div class="stat-val" id="statLastCleaned">—</div>
+              <div class="stat-lbl">Ultima pulizia</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#14352a;"><i class="ti ti-database" style="color:#4ade80;"></i></div>
+            <div class="stat-body">
+              <div class="stat-val" id="statTotalCleaned">0 MB</div>
+              <div class="stat-lbl">Totale liberato</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#3b1f1f;"><i class="ti ti-file-x" style="color:#f87171;"></i></div>
+            <div class="stat-body">
+              <div class="stat-val" id="statTotalFiles">0</div>
+              <div class="stat-lbl">File eliminati</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick action -->
+        <div class="quick-action-card">
+          <div>
+            <h3>Pulizia rapida</h3>
+            <p>Analizza e pulisci le categorie più comuni in un click.</p>
+          </div>
+          <button class="btn btn-primary" id="btnQuickScan">
+            <i class="ti ti-rocket"></i> Avvia ora
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══════════ TAB: PULIZIA ═══════════ -->
+      <section class="tab-panel" id="tab-cleaner">
+        <div class="page-header">
+          <h1>Pulizia</h1>
+          <p class="subtitle">Seleziona le categorie e avvia la scansione</p>
+        </div>
+
+        <!-- Categorie -->
+        <div class="cat-grid" id="catGrid">
+
+          <div class="cat-card selected" data-cat="temp">
+            <div class="cat-check"><i class="ti ti-check"></i></div>
+            <div class="cat-icon" style="background:#1e3a5f;">
+              <i class="ti ti-file-x" style="color:#60b4f8;"></i>
+            </div>
+            <div class="cat-body">
+              <h3>File Temporanei</h3>
+              <p>%TEMP%, %TMP%, C:\Windows\Temp</p>
+            </div>
+            <div class="cat-size" id="catsize-temp">—</div>
+          </div>
+
+          <div class="cat-card selected" data-cat="browser">
+            <div class="cat-check"><i class="ti ti-check"></i></div>
+            <div class="cat-icon" style="background:#1e3827;">
+              <i class="ti ti-world" style="color:#4ade80;"></i>
+            </div>
+            <div class="cat-body">
+              <h3>Cache Browser</h3>
+              <p>Chrome, Edge, Firefox, Brave, Opera</p>
+            </div>
+            <div class="cat-size" id="catsize-browser">—</div>
+          </div>
+
+          <div class="cat-card selected" data-cat="recycle">
+            <div class="cat-check"><i class="ti ti-check"></i></div>
+            <div class="cat-icon" style="background:#3b1f1f;">
+              <i class="ti ti-recycle" style="color:#f87171;"></i>
+            </div>
+            <div class="cat-body">
+              <h3>Cestino</h3>
+              <p>Svuota il cestino di sistema</p>
+            </div>
+            <div class="cat-size" id="catsize-recycle">—</div>
+          </div>
+
+          <div class="cat-card" data-cat="logs">
+            <div class="cat-check"><i class="ti ti-check"></i></div>
+            <div class="cat-icon" style="background:#2c1f3b;">
+              <i class="ti ti-notes" style="color:#c084fc;"></i>
+            </div>
+            <div class="cat-body">
+              <h3>Log di Sistema</h3>
+              <p>C:\Windows\Logs, CrashDumps, WER</p>
+            </div>
+            <div class="cat-size" id="catsize-logs">—</div>
+          </div>
+
+          <div class="cat-card" data-cat="updates">
+            <div class="cat-check"><i class="ti ti-check"></i></div>
+            <div class="cat-icon" style="background:#1f2d1f;">
+              <i class="ti ti-download-off" style="color:#86efac;"></i>
+            </div>
+            <div class="cat-body">
+              <h3>Cache Aggiornamenti</h3>
+              <p>SoftwareDistribution\Download</p>
+            </div>
+            <div class="cat-size" id="catsize-updates">—</div>
+          </div>
+
+          <div class="cat-card" data-cat="prefetch">
+            <div class="cat-check"><i class="ti ti-check"></i></div>
+            <div class="cat-icon" style="background:#2c2b1a;">
+              <i class="ti ti-bolt" style="color:#fde047;"></i>
+            </div>
+            <div class="cat-body">
+              <h3>Prefetch</h3>
+              <p>C:\Windows\Prefetch</p>
+            </div>
+            <div class="cat-size" id="catsize-prefetch">—</div>
+          </div>
+
+        </div>
+
+        <!-- Barra azioni -->
+        <div class="action-bar">
+          <div class="action-left">
+            <button class="btn btn-primary" id="btnScan">
+              <i class="ti ti-radar"></i> Analizza
+            </button>
+            <button class="btn btn-success" id="btnClean" disabled>
+              <i class="ti ti-sparkles"></i> <span id="btnCleanLabel">Pulisci</span>
+            </button>
+          </div>
+          <div class="found-label" id="foundLabel"></div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-wrap" id="progressWrap" style="display:none;">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <span class="progress-label" id="progressLabel">In corso...</span>
+        </div>
+
+        <!-- Log -->
+        <div class="log-box" id="logBox">
+          <div class="log-header">
+            <span><i class="ti ti-terminal"></i> Log operazioni</span>
+            <button class="btn-icon" id="btnClearLog" title="Pulisci log"><i class="ti ti-trash"></i></button>
+          </div>
+          <div class="log-content" id="logContent">
+            <div class="log-line muted">In attesa di operazioni...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ TAB: CRONOLOGIA ═══════════ -->
+      <section class="tab-panel" id="tab-history">
+        <div class="page-header">
+          <h1>Cronologia</h1>
+          <p class="subtitle">Storico delle pulizie effettuate</p>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">
+            <i class="ti ti-history"></i>
+            <p>Nessuna pulizia effettuata ancora.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ TAB: IMPOSTAZIONI ═══════════ -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="page-header">
+          <h1>Impostazioni</h1>
+          <p class="subtitle">Personalizza il comportamento dell'app</p>
+        </div>
+
+        <div class="settings-list">
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3>Conferma prima della pulizia</h3>
+              <p>Chiedi conferma prima di eliminare i file</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="settingConfirm" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3>Log dettagliato</h3>
+              <p>Mostra ogni file eliminato nel log</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="settingDetailedLog" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3>Salva cronologia</h3>
+              <p>Memorizza le pulizie effettuate</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="settingHistory" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+        </div>
+
+        <div class="settings-section-title">Informazioni</div>
+        <div class="info-card">
+          <div class="info-row"><span>Versione</span><b>1.0.0</b></div>
+          <div class="info-row"><span>Framework</span><b>Electron 28</b></div>
+          <div class="info-row"><span>Sistema</span><b id="infoOS">Windows</b></div>
+        </div>
+
+        <button class="btn btn-danger" id="btnResetStats" style="margin-top:1.5rem;">
+          <i class="ti ti-refresh"></i> Azzera statistiche
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── Modal conferma ─────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-icon"><i class="ti ti-alert-triangle"></i></div>
+      <h2 id="modalTitle">Conferma pulizia</h2>
+      <p id="modalBody">Stai per eliminare definitivamente i file selezionati.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel">Annulla</button>
+        <button class="btn btn-danger" id="modalConfirm">Elimina</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast notifica ──────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
